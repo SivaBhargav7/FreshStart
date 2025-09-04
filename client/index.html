@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshStart - Your Career Journey Begins Here</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            background: #f8f9ff;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-right: 3rem;
+        }
+        
+        .nav-center {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex: 1;
+            justify-content: center;
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: #667eea;
+        }
+        
+        /* Search Bar */
+        .nav-search {
+            position: relative;
+        }
+        
+        .nav-search input {
+            padding: 1rem 1.2rem 1rem 3.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 30px;
+            width: 320px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(248, 249, 255, 0.9);
+        }
+        
+        .nav-search input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            width: 380px;
+        }
+        
+        .nav-search .search-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            font-size: 1.2rem;
+        }
+        
+        /* Messages Icon */
+        .messages-icon {
+            position: relative;
+            cursor: pointer;
+            padding: 1rem;
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+        }
+        
+        .messages-icon:hover {
+            background: #667eea;
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .message-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .btn-outline:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        /* Hero Section */
+        .hero {
+            margin-top: 100px;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(3deg); }
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-text p {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat h3 {
+            font-size: 2rem;
+            color: #667eea;
+            font-weight: 800;
+        }
+        
+        .stat p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .dashboard-preview {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            transform: perspective(1000px) rotateY(-5deg) rotateX(5deg);
+            animation: dashboardFloat 4s ease-in-out infinite;
+        }
+        
+        @keyframes dashboardFloat {
+            0%, 100% { transform: perspective(1000px) rotateY(-5deg) rotateX(5deg) translateY(0px); }
+            50% { transform: perspective(1000px) rotateY(-5deg) rotateX(5deg) translateY(-10px); }
+        }
+        
+        /* Main Content Area */
+        .main-content {
+            display: none;
+            padding: 140px 0 2rem;
+            min-height: 100vh;
+        }
+        
+        .main-content.active {
+            display: block;
+        }
+        
+        /* Enhanced Card Styles */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-bottom: 2rem;
+            border: 2px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2)) border-box;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+        }
+        
+        /* Dashboard Section */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            border-left: 5px solid;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card.applications { border-left-color: #667eea; }
+        .stat-card.views { border-left-color: #f093fb; }
+        .stat-card.profile-views { border-left-color: #4facfe; }
+        .stat-card.interviews { border-left-color: #43e97b; }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-card.applications .stat-number { color: #667eea; }
+        .stat-card.views .stat-number { color: #f093fb; }
+        .stat-card.profile-views .stat-number { color: #4facfe; }
+        .stat-card.interviews .stat-number { color: #43e97b; }
+        
+        .progress-bar {
+            background: #f0f0f0;
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            animation: progressFill 2s ease-out;
+        }
+        
+        @keyframes progressFill {
+            from { width: 0; }
+        }
+        
+        /* Jobs Section */
+        .search-filters {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+        
+        .filter-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 1rem;
+            align-items: end;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .filter-group input, .filter-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .filter-group input:focus, .filter-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .job-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid transparent;
+        }
+        
+        .job-card:hover {
+            transform: translateY(-5px);
+            border-left-color: #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+        
+        .job-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .company-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .job-info {
+            flex: 1;
+        }
+        
+        .job-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+        
+        .company-name {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .experience-badge {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .job-details {
+            display: flex;
+            gap: 2rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .skills-required {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .skill-tag {
+            background: #f0f4ff;
+            color: #667eea;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        /* Profile Section - Instagram/LinkedIn Style */
+        .profile-header {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+        
+        .profile-info {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: bold;
+        }
+        
+        .profile-details h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        .profile-stats {
+            display: flex;
+            gap: 3rem;
+            margin: 2rem 0;
+        }
+        
+        .profile-stat {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .profile-stat:hover {
+            transform: translateY(-2px);
+        }
+        
+        .profile-stat .number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .profile-tabs {
+            display: flex;
+            border-bottom: 2px solid #f0f0f0;
+            margin-bottom: 2rem;
+        }
+        
+        .tab {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+        
+        .tab.active {
+            color: #667eea;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        /* Learn Section - Knowledge Sharing Community */
+        .learn-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .learn-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .learn-tab {
+            padding: 1rem 2rem;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .learn-tab.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .go-live-section {
+            display: none;
+        }
+        
+        .go-live-section.active {
+            display: block;
+        }
+        
+        .live-controls {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        
+        .live-search {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .live-search input {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 1rem;
+        }
+        
+        .live-categories {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .live-category {
+            padding: 0.5rem 1rem;
+            background: #f0f4ff;
+            color: #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .live-category:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .live-sessions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .live-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        
+        .live-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .live-status {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .live-status.ongoing {
+            background: #ff4757;
+            color: white;
+        }
+        
+        .live-status.upcoming {
+            background: #ffa726;
+            color: white;
+        }
+        
+        .alert-count {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            color: #667eea;
+        }
+        
+        .post-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        
+        .post-input {
+            width: 100%;
+            min-height: 120px;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            resize: vertical;
+            font-family: inherit;
+            margin-bottom: 1rem;
+        }
+        
+        .company-mention {
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        .feed-post {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+        
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .post-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .post-actions {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #f0f0f0;
+        }
+        
+        .post-action {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s ease;
+        }
+        
+        .post-action:hover {
+            color: #667eea;
+        }
+        
+        /* Network Section - LinkedIn Style Feed */
+        .network-feed {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .create-post {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+        
+        .create-post-input {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .create-post input {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            background: #f8f9ff;
+        }
+
+        /* Messaging UI */
+        .message-window {
+            position: fixed;
+            bottom: 0;
+            right: 20px;
+            width: 700px;
+            height: 500px;
+            background: white;
+            border-radius: 15px 15px 0 0;
+            box-shadow: 0 -5px 30px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            z-index: 1002;
+            overflow: hidden;
+            transform: translateY(110%);
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+        }
+
+        .message-window.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .message-header {
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%);
+        }
+
+        .message-header h3 {
+            color: #667eea;
+        }
+
+        .message-header .close-btn {
+            font-size: 1.5rem;
+            color: #666;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .message-header .close-btn:hover {
+            transform: rotate(90deg);
+        }
+
+        .message-body {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .conversations-list {
+            width: 250px;
+            border-right: 1px solid #f0f0f0;
+            overflow-y: auto;
+        }
+
+        .conversation {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.2s ease;
+        }
+
+        .conversation:hover {
+            background-color: #f8f9ff;
+        }
+
+        .conversation.active {
+            background-color: #f0f4ff;
+            border-left: 3px solid #667eea;
+        }
+        
+        .conversation .profile-avatar {
+            width: 45px;
+            height: 45px;
+            font-size: 1.2rem;
+        }
+        
+        .convo-details p {
+            font-size: 0.8rem;
+            color: #666;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 150px;
+        }
+        
+        .chat-view {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .chat-header .profile-avatar {
+            width: 40px;
+            height: 40px;
+            font-size: 1rem;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .message-bubble {
+            padding: 0.8rem 1.2rem;
+            border-radius: 20px;
+            max-width: 70%;
+            line-height: 1.4;
+        }
+
+        .message-bubble.sent {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message-bubble.received {
+            background: #f0f0f0;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .chat-input {
+            padding: 1rem;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.8rem 1.2rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .chat-input input:focus {
+            border-color: #667eea;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            .dashboard-stats, .filter-row {
+                grid-template-columns: 1fr;
+            }
+            .profile-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            .profile-stats {
+                justify-content: center;
+            }
+            .message-window {
+                width: 100%;
+                height: 100%;
+                right: 0;
+                border-radius: 0;
+            }
+        }
+        
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1001;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        @keyframes progressLine { from { height: 0; } to { height: 60%; } }
+        @keyframes bounce { 0%, 20%, 60%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 80% { transform: translateY(-5px); } }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+        /* NEW STYLES for AUTH FORMS */
+        .auth-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .auth-modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .auth-modal-content .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .auth-form h3 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #667eea;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+        }
+
+        .auth-modal-content p {
+            text-align: center;
+            margin-top: 1rem;
+        }
+        .auth-modal-content p a {
+            color: #667eea;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">FreshStart</div>
+            
+            <div class="nav-center" id="nav-center-content" style="display: none;">
+                 <ul class="nav-links">
+                    <li><a href="#" onclick="showSection('dashboard')" id="nav-dashboard">Dashboard</a></li>
+                    <li><a href="#" onclick="showSection('jobs')" id="nav-jobs">Jobs</a></li>
+                    <li><a href="#" onclick="showSection('profile')" id="nav-profile">Profile</a></li>
+                    <li><a href="#" onclick="showSection('learn')" id="nav-learn">Learn</a></li>
+                    <li><a href="#" onclick="showSection('network')" id="nav-network">Network</a></li>
+                </ul>
+                <div class="nav-search">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search fellows, companies..." id="nav-search">
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <div id="auth-buttons">
+                    <a href="#" class="btn btn-outline" onclick="showAuthModal('login')">Login</a>
+                    <a href="#" class="btn btn-primary" onclick="showAuthModal('signup')">Get Started</a>
+                </div>
+                <div id="user-actions" style="display: none; align-items: center; gap: 2rem;">
+                     <div class="messages-icon" onclick="showMessages()">
+                        💬
+                        <div class="message-badge">3</div>
+                    </div>
+                    <a href="#" class="btn btn-outline" onclick="logout()">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text fade-in">
+                    <h1>Launch Your Career Journey</h1>
+                    <p>The only job portal designed specifically for fresh graduates. Connect with opportunities that value your potential, not just your experience.</p>
+                    <div class="nav-buttons">
+                        <a href="#" class="btn btn-primary" onclick="showAuthModal('signup')">Start Your Journey</a>
+                        <a href="#" class="btn btn-outline" onclick="showSection('jobs')">Explore Jobs</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <h3>10K+</h3>
+                            <p>Fresh Graduates Placed</p>
+                        </div>
+                        <div class="stat">
+                            <h3>500+</h3>
+                            <p>Partner Companies</p>
+                        </div>
+                        <div class="stat">
+                            <h3>95%</h3>
+                            <p>Interview Success Rate</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual fade-in">
+                    <div class="dashboard-preview">
+                        <h4 style="color: #667eea; margin-bottom: 1rem;">Your Career Dashboard</h4>
+                        <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                            <div style="flex: 1; background: #f8f9ff; padding: 1rem; border-radius: 8px;">
+                                <div style="font-size: 0.8rem; color: #666;">Applications</div>
+                                <div style="font-size: 1.5rem; font-weight: bold; color: #667eea;">24</div>
+                            </div>
+                            <div style="flex: 1; background: #f8f9ff; padding: 1rem; border-radius: 8px;">
+                                <div style="font-size: 0.8rem; color: #666;">Profile Views</div>
+                                <div style="font-size: 1.5rem; font-weight: bold; color: #667eea;">156</div>
+                            </div>
+                        </div>
+                        <div style="background: #f0f4ff; padding: 1rem; border-radius: 8px; border-left: 4px solid #667eea;">
+                            <div style="font-size: 0.9rem; font-weight: 600;">Next Interview</div>
+                            <div style="font-size: 0.8rem; color: #666;">Software Developer at TechCorp</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="main-app-content" style="display: none;">
+        
+        <section class="main-content" id="dashboard-section">
+            <div class="container">
+                <h2 style="text-align: center; margin-bottom: 3rem; color: #667eea; font-size: 2.5rem;">Welcome back, Alex! 👋</h2>
+
+                <div class="dashboard-stats">
+                    <div class="stat-card applications">
+                        <div class="stat-number">18</div>
+                        <h3>Active Applications</h3>
+                        <p>📊 6 pending responses</p>
+                    </div>
+
+                    <div class="stat-card views">
+                        <div class="stat-number">87</div>
+                        <h3>Resume Views</h3>
+                        <p>↗️ 12 views yesterday</p>
+                    </div>
+
+                    <div class="stat-card profile-views">
+                        <div class="stat-number">156</div>
+                        <h3>Profile Views</h3>
+                        <p>↗️ 23 new viewers</p>
+                    </div>
+
+                    <div class="stat-card interviews">
+                        <div class="stat-number">5</div>
+                        <h3>Interview Calls</h3>
+                        <p>🎯 2 scheduled this week</p>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-bottom: 3rem;">
+                    <h3 style="color: #667eea; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <span>🎯</span> Recruiting Actions
+                    </h3>
+
+                    <div style="background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%); padding: 2rem; border-radius: 15px; border-left: 5px solid #667eea; margin-bottom: 2rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <div>
+                                <h4 style="color: #333; font-size: 1.1rem; margin-bottom: 0.5rem;">Junior Software Developer</h4>
+                                <p style="color: #667eea; font-weight: 600;">TechCorp Solutions</p>
+                            </div>
+                            <div style="color: #43e97b; font-weight: bold; font-size: 1.1rem;">In Progress</div>
+                        </div>
+
+                        <div style="position: relative;">
+                            <div style="position: absolute; left: 20px; top: 0; bottom: 0; width: 3px; background: #e0e0e0; z-index: 1;"></div>
+                            <div style="position: absolute; left: 20px; top: 0; width: 3px; height: 60%; background: linear-gradient(to bottom, #43e97b, #667eea); z-index: 2; animation: progressLine 2s ease-out;"></div>
+
+                            <div style="space-y: 2rem;">
+                                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; position: relative; z-index: 3;">
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: #43e97b; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; animation: bounce 2s ease-out;">✓</div>
+                                    <div style="flex: 1;">
+                                        <div style="font-weight: 600; color: #43e97b;">Application Shortlisted</div>
+                                        <div style="color: #666; font-size: 0.9rem;">Completed on March 15, 2024</div>
+                                    </div>
+                                </div>
+
+                                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; position: relative; z-index: 3;">
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: #43e97b; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">✓</div>
+                                    <div style="flex: 1;">
+                                        <div style="font-weight: 600; color: #43e97b;">Resume Viewed</div>
+                                        <div style="color: #666; font-size: 0.9rem;">HR viewed your profile on March 16, 2024</div>
+                                    </div>
+                                </div>
+
+                                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; position: relative; z-index: 3;">
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: #667eea; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; animation: pulse 2s infinite;">💬</div>
+                                    <div style="flex: 1;">
+                                        <div style="font-weight: 600; color: #667eea;">Sent an Interaction</div>
+                                        <div style="color: #666; font-size: 0.9rem;">HR wants to connect with you</div>
+                                        <button onclick="openRecruitMessage()" style="background: #667eea; color: white; border: none; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.8rem; margin-top: 0.5rem; cursor: pointer;">View Message</button>
+                                    </div>
+                                </div>
+
+                                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; position: relative; z-index: 3;">
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: #e0e0e0; display: flex; align-items: center; justify-content: center; color: #999; font-weight: bold;">📅</div>
+                                    <div style="flex: 1;">
+                                        <div style="font-weight: 600; color: #999;">Interview Scheduled</div>
+                                        <div style="color: #666; font-size: 0.9rem;">Waiting for interview scheduling</div>
+                                    </div>
+                                </div>
+
+                                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; position: relative; z-index: 3;">
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: #e0e0e0; display: flex; align-items: center; justify-content: center; color: #999; font-weight: bold;">🎯</div>
+                                    <div style="flex: 1;">
+                                        <div style="font-weight: 600; color: #999;">Selected</div>
+                                        <div style="color: #666; font-size: 0.9rem;">Final selection pending</div>
+                                    </div>
+                                </div>
+
+                                <div style="display: flex; align-items: center; gap: 1rem; position: relative; z-index: 3;">
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: #e0e0e0; display: flex; align-items: center; justify-content: center; color: #999; font-weight: bold;">📝</div>
+                                    <div style="flex: 1;">
+                                        <div style="font-weight: 600; color: #999;">Offer Letter Received</div>
+                                        <div style="color: #666; font-size: 0.9rem;">Final step - offer letter</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #fff5f5 0%, #fff 100%); padding: 2rem; border-radius: 15px; border-left: 5px solid #ffa726; margin-bottom: 2rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <div>
+                                <h4 style="color: #333; font-size: 1.1rem; margin-bottom: 0.5rem;">Frontend Developer</h4>
+                                <p style="color: #ffa726; font-weight: 600;">Digital Agency Pro</p>
+                            </div>
+                            <div style="color: #ffa726; font-weight: bold; font-size: 1.1rem;">Under Review</div>
+                        </div>
+                        <div style="background: #fff; padding: 1rem; border-radius: 10px; border-left: 3px solid #ffa726;">
+                            <div style="font-weight: 600; color: #333;">Application Status</div>
+                            <div style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">Your application is being reviewed by the hiring team. Expected response in 12 days.</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div class="card">
+                        <h3 style="color: #667eea; margin-bottom: 1.5rem;">Application Status Breakdown</h3>
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Applied</span>
+                                <span style="font-weight: bold;">15</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 62%; background: #667eea;"></div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>In Review</span>
+                                <span style="font-weight: bold;">6</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 25%; background: #ffa726; animation-delay: 0.5s;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Interview Stage</span>
+                                <span style="font-weight: bold;">3</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 13%; background: #43e97b; animation-delay: 1s;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="card">
+                        <h3 style="color: #667eea; margin-bottom: 1.5rem;">Recent Activity</h3>
+                        <div style="space-y: 1rem;">
+                            <div style="padding: 1rem; background: linear-gradient(135deg, #f0f8ff 0%, #fff 100%); border-radius: 10px; margin-bottom: 1rem; border-left: 4px solid #43e97b; transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateX(5px)'" onmouseout="this.style.transform='translateX(0)'">
+                                <div style="font-weight: 600; color: #43e97b;">💬 New Interaction!</div>
+                                <div style="color: #666; font-size: 0.9rem;">TechCorp HR wants to connect</div>
+                                <div style="color: #43e97b; font-size: 0.8rem;">30 minutes ago</div>
+                            </div>
+                            <div style="padding: 1rem; background: linear-gradient(135deg, #f0f4ff 0%, #fff 100%); border-radius: 10px; margin-bottom: 1rem; border-left: 4px solid #667eea; transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateX(5px)'" onmouseout="this.style.transform='translateX(0)'">
+                                <div style="font-weight: 600; color: #667eea;">👀 Profile Viewed</div>
+                                <div style="color: #666; font-size: 0.9rem;">HR Manager at Digital Solutions</div>
+                                <div style="color: #667eea; font-size: 0.8rem;">2 hours ago</div>
+                            </div>
+                            <div style="padding: 1rem; background: linear-gradient(135deg, #fff8f0 0%, #fff 100%); border-radius: 10px; border-left: 4px solid #ffa726; transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateX(5px)'" onmouseout="this.style.transform='translateX(0)'">
+                                <div style="font-weight: 600; color: #ffa726;">📝 Application Submitted</div>
+                                <div style="color: #666; font-size: 0.9rem;">Frontend Developer at StartupXYZ</div>
+                                <div style="color: #ffa726; font-size: 0.8rem;">1 day ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="main-content" id="jobs-section">
+            <div class="container">
+                <h2 style="text-align: center; margin-bottom: 3rem; color: #667eea; font-size: 2.5rem;">Find Your Perfect First Job</h2>
+
+                <div class="search-filters">
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label>Search Jobs</label>
+                            <input type="text" placeholder="e.g. Software Developer, Data Analyst..." id="job-search">
+                        </div>
+                        <div class="filter-group">
+                            <label>Location</label>
+                            <select>
+                                <option>All Locations</option>
+                                <option>Hyderabad</option>
+                                <option>Bangalore</option>
+                                <option>Mumbai</option>
+                                <option>Delhi</option>
+                                <option>Remote</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Salary Range</label>
+                            <select>
+                                <option>All Salaries</option>
+                                <option>₹3-5 LPA</option>
+                                <option>₹5-8 LPA</option>
+                                <option>₹8-12 LPA</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" onclick="searchJobs()" style="height: fit-content;">Search</button>
+                    </div>
+                </div>
+
+                <div id="jobs-container">
+                    <div class="job-card">
+                        <div class="job-header">
+                            <div class="company-logo">TC</div>
+                            <div class="job-info">
+                                <div class="job-title">Junior Software Developer</div>
+                                <div class="company-name">TechCorp Solutions</div>
+                                <div class="experience-badge">Fresher</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="color: #43e97b; font-weight: 600; font-size: 1.1rem;">₹6-8 LPA</div>
+                                <div style="color: #666; font-size: 0.9rem;">Posted 2 days ago</div>
+                                <div style="color: #ffa726; font-weight: 600; font-size: 0.8rem; margin-top: 0.3rem;">⏰ Response in 15 days</div>
+                            </div>
+                        </div>
+                        <div class="job-details">
+                            <span>📍 Hyderabad</span>
+                            <span>💼 Full-time</span>
+                            <span>🏢 On-site</span>
+                            <span>🎓 B.Tech/B.E.</span>
+                        </div>
+                        <div class="job-description">
+                            Looking for passionate fresh graduates to join our development team. You'll work on exciting projects using modern technologies and receive comprehensive training from day one.
+                        </div>
+                        <div class="skills-required">
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">MongoDB</span>
+                            <span class="skill-tag">Git</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem;">
+                            <div style="color: #667eea; font-weight: 600;">🎯 95% match with your profile</div>
+                            <button class="btn btn-primary" onclick="applyJob('TechCorp Solutions')">Apply Now</button>
+                        </div>
+                    </div>
+
+                    <div class="job-card">
+                        <div class="job-header">
+                            <div class="company-logo" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">DA</div>
+                            <div class="job-info">
+                                <div class="job-title">Frontend Developer</div>
+                                <div class="company-name">Digital Agency Pro</div>
+                                <div class="experience-badge">Fresher</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="color: #43e97b; font-weight: 600; font-size: 1.1rem;">₹4-6 LPA</div>
+                                <div style="color: #666; font-size: 0.9rem;">Posted 1 day ago</div>
+                            </div>
+                        </div>
+                        <div class="job-details">
+                            <span>📍 Mumbai</span>
+                            <span>💼 Full-time</span>
+                            <span>🏢 Hybrid</span>
+                            <span>🎓 Any Graduate</span>
+                        </div>
+                        <div class="job-description">
+                            Join our creative team to build stunning web experiences. Perfect opportunity for freshers who love design and coding. We offer flexible work arrangements and great learning opportunities.
+                        </div>
+                        <div class="skills-required">
+                            <span class="skill-tag">HTML/CSS</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">Responsive Design</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem;">
+                            <div style="color: #667eea; font-weight: 600;">🎯 88% match with your profile</div>
+                            <button class="btn btn-primary" onclick="applyJob('Digital Agency Pro')">Apply Now</button>
+                        </div>
+                    </div>
+
+                    <div class="job-card">
+                        <div class="job-header">
+                            <div class="company-logo" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">AC</div>
+                            <div class="job-info">
+                                <div class="job-title">Data Analyst Trainee</div>
+                                <div class="company-name">Analytics Corp</div>
+                                <div class="experience-badge">Fresher</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="color: #43e97b; font-weight: 600; font-size: 1.1rem;">₹5-7 LPA</div>
+                                <div style="color: #666; font-size: 0.9rem;">Posted 3 days ago</div>
+                            </div>
+                        </div>
+                        <div class="job-details">
+                            <span>📍 Bangalore</span>
+                            <span>💼 Full-time</span>
+                            <span>🏢 On-site</span>
+                            <span>🎓 B.Tech/MCA</span>
+                        </div>
+                        <div class="job-description">
+                            Excellent opportunity for freshers interested in data science and analytics. Join our structured training program and work with real client data from day one.
+                        </div>
+                        <div class="skills-required">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">Excel</span>
+                            <span class="skill-tag">Power BI</span>
+                            <span class="skill-tag">Statistics</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem;">
+                            <div style="color: #667eea; font-weight: 600;">🎯 82% match with your profile</div>
+                            <button class="btn btn-primary" onclick="applyJob('Analytics Corp')">Apply Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="main-content" id="profile-section">
+            <div class="container">
+                <div class="profile-header">
+                    <div class="profile-info">
+                        <div class="profile-avatar">A</div>
+                        <div class="profile-details">
+                            <h2>Alex Kumar</h2>
+                            <p style="color: #666; font-size: 1.1rem; margin-bottom: 0.5rem;">Computer Science Graduate</p>
+                            <p style="color: #667eea; font-weight: 600;">🎓 Graduated from JNTU Hyderabad • Looking for opportunities in Software Development</p>
+                            <div style="margin-top: 1rem;">
+                                <button class="btn btn-primary" style="margin-right: 1rem;">Edit Profile</button>
+                                <button class="btn btn-outline">Download Resume</button>
+                            </div>
+
+                            <div style="margin-top: 1.5rem;">
+                                <div style="display: flex; gap: 1rem; align-items: center;">
+                                    <a href="#" style="color: #667eea; font-size: 1.5rem; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">🔗</a>
+                                    <a href="#" style="color: #333; font-size: 1.5rem; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">📱</a>
+                                    <a href="#" style="color: #e1306c; font-size: 1.5rem; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">📷</a>
+                                    <a href="#" style="color: #ff0000; font-size: 1.5rem; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">📹</a>
+                                    <a href="#" style="color: #0077b5; font-size: 1.5rem; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">💼</a>
+                                </div>
+                                <div style="display: flex; gap: 1rem; align-items: center; margin-top: 0.5rem; font-size: 0.8rem; color: #666;">
+                                    <span>Portfolio</span>
+                                    <span>GitHub</span>
+                                    <span>Instagram</span>
+                                    <span>YouTube</span>
+                                    <span>Resume</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-stats">
+                        <div class="profile-stat">
+                            <div class="number">156</div>
+                            <div>Profile Views</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="number">24</div>
+                            <div>Applications</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="number">89</div>
+                            <div>Connections</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="number">12</div>
+                            <div>Skills</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-tabs">
+                    <button class="tab active" onclick="showProfileTab.call(this, 'about')">About</button>
+                    <button class="tab" onclick="showProfileTab.call(this, 'experience')">Projects</button>
+                    <button class="tab" onclick="showProfileTab.call(this, 'education')">Education</button>
+                    <button class="tab" onclick="showProfileTab.call(this, 'skills')">Skills</button>
+                    <button class="tab" onclick="showProfileTab.call(this, 'certifications')">Certifications</button>
+                </div>
+
+                <div id="profile-content">
+                </div>
+            </div>
+        </section>
+
+        <section class="main-content" id="learn-section">
+            <div class="container">
+                <div class="learn-header">
+                    <h2 style="color: #667eea; font-size: 2.5rem; margin-bottom: 1rem;">Knowledge Sharing Community</h2>
+                    <p style="color: #666; font-size: 1.2rem;">Share insights, learn from others, and stay updated with industry trends</p>
+                </div>
+
+                <div class="learn-tabs">
+                    <button class="learn-tab active" onclick="showLearnTab.call(this, 'feed')">Community Feed</button>
+                    <button class="learn-tab" onclick="showLearnTab.call(this, 'golive')">Go Live</button>
+                    <button class="learn-tab" onclick="showLearnTab.call(this, 'discussions')">Discussions</button>
+                </div>
+
+                <div id="feed-tab" class="go-live-section active">
+                     <div class="search-filters" style="margin-bottom: 2rem; padding: 1.5rem;">
+                        <div style="display: flex; gap: 1rem; align-items: center;">
+                            <input type="text" placeholder="Search company feedback (e.g., #Infosys, #Microsoft...)" style="width: 100%; padding: 0.8rem 1.2rem; border: 2px solid #e0e0e0; border-radius: 25px; font-size: 1rem; outline: none;">
+                            <button class="btn btn-primary" onclick="searchFeedback()">Search</button>
+                        </div>
+                    </div>
+
+                    <div class="post-section">
+                        <h3 style="color: #667eea; margin-bottom: 1rem;">Share Your Experience</h3>
+                        <textarea class="post-input" placeholder="Share your thoughts about companies, interview experiences, or industry insights..."></textarea>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <p style="color: #666; font-size: 0.9rem;">Tip: Use #CompanyName to mention companies (e.g., #TechCorp #Google)</p>
+                            <button class="btn btn-primary" onclick="createPost()">Post</button>
+                        </div>
+                    </div>
+
+                    <div class="feed-post">
+                        <div class="post-header">
+                            <div class="post-avatar">R</div>
+                            <div>
+                                <div style="font-weight: 600;">Rahul Sharma</div>
+                                <div style="color: #666; font-size: 0.9rem;">Posted 2 hours ago</div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <span class="company-mention">#Infosys</span> interview experience: The process was really smooth!
+                            HR was very supportive and the technical round focused more on problem-solving approach rather than just syntax.
+                            Great company for freshers! 🚀
+                        </div>
+                        <div class="post-actions">
+                            <div class="post-action" onclick="likePost(this)">
+                                <span>👍</span> <span>24 Likes</span>
+                            </div>
+                            <div class="post-action">
+                                <span>💬</span> <span>8 Comments</span>
+                            </div>
+                            <div class="post-action">
+                                <span>📤</span> <span>Share</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feed-post">
+                        <div class="post-header">
+                            <div class="post-avatar" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">P</div>
+                            <div>
+                                <div style="font-weight: 600;">Priya Patel</div>
+                                <div style="color: #666; font-size: 0.9rem;">Posted 5 hours ago</div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            Warning about <span class="company-mention">#XYZ_Technologies</span>: They are not providing regular salary payments
+                            and putting excessive work pressure on employees. No proper holidays either. Be careful guys! 😰
+                        </div>
+                        <div class="post-actions">
+                            <div class="post-action" onclick="likePost(this)">
+                                <span>👍</span> <span>45 Likes</span>
+                            </div>
+                            <div class="post-action">
+                                <span>💬</span> <span>23 Comments</span>
+                            </div>
+                            <div class="post-action">
+                                <span>📤</span> <span>Share</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="golive-tab" class="go-live-section">
+                    <div class="live-controls">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                            <h3 style="color: #667eea;">Live Sessions</h3>
+                            <button class="btn btn-primary" onclick="createLiveSession()">🔴 Start Live Session</button>
+                        </div>
+
+                        <div class="live-search">
+                            <input type="text" placeholder="Search live sessions by topic..." id="live-search">
+                            <button class="btn btn-primary" onclick="searchLive()">Search</button>
+                        </div>
+
+                        <div class="live-categories">
+                            <span class="live-category" onclick="filterLive('blockchain')">Blockchain</span>
+                            <span class="live-category" onclick="filterLive('ai')">AI/ML</span>
+                            <span class="live-category" onclick="filterLive('webdev')">Web Development</span>
+                            <span class="live-category" onclick="filterLive('career')">Career Tips</span>
+                            <span class="live-category" onclick="filterLive('interview')">Interview Prep</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <h3 style="color: #667eea; margin-bottom: 1rem;">🔴 Ongoing Live Sessions</h3>
+                        <div class="live-sessions">
+                            <div class="live-card">
+                                <div class="live-status ongoing">🔴 LIVE</div>
+                                <h4 style="color: #333; margin-bottom: 1rem;">Blockchain Future & Career Opportunities</h4>
+                                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                    <div class="post-avatar" style="width: 40px; height: 40px; font-size: 1rem;">A</div>
+                                    <div>
+                                        <div style="font-weight: 600;">Arjun Krishnan</div>
+                                        <div style="color: #666; font-size: 0.9rem;">Blockchain Developer at TechCorp</div>
+                                    </div>
+                                </div>
+                                <p style="color: #666; margin-bottom: 1rem;">Discussing the future of blockchain technology and how freshers can get started in this field.</p>
+                                <div class="alert-count">
+                                    <span>🔔</span>
+                                    <span style="font-weight: 600;">234 people watching</span>
+                                </div>
+                                <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="joinLive('blockchain-career')">Join Live Session</button>
+                            </div>
+
+                            <div class="live-card">
+                                <div class="live-status ongoing">🔴 LIVE</div>
+                                <h4 style="color: #333; margin-bottom: 1rem;">React.js Interview Preparation</h4>
+                                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                    <div class="post-avatar" style="width: 40px; height: 40px; font-size: 1rem; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">S</div>
+                                    <div>
+                                        <div style="font-weight: 600;">Sneha Reddy</div>
+                                        <div style="color: #666; font-size: 0.9rem;">Senior Developer at Microsoft</div>
+                                    </div>
+                                </div>
+                                <p style="color: #666; margin-bottom: 1rem;">Common React interview questions and hands-on coding session for freshers.</p>
+                                <div class="alert-count">
+                                    <span>🔔</span>
+                                    <span style="font-weight: 600;">156 people watching</span>
+                                </div>
+                                <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="joinLive('react-interview')">Join Live Session</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 style="color: #667eea; margin-bottom: 1rem;">📅 Upcoming Live Sessions</h3>
+                        <div class="live-sessions">
+                            <div class="live-card">
+                                <div class="live-status upcoming">📅 UPCOMING</div>
+                                <h4 style="color: #333; margin-bottom: 1rem;">AI/ML Career Roadmap for Beginners</h4>
+                                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                    <div class="post-avatar" style="width: 40px; height: 40px; font-size: 1rem; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">V</div>
+                                    <div>
+                                        <div style="font-weight: 600;">Vikram Singh</div>
+                                        <div style="color: #666; font-size: 0.9rem;">ML Engineer at Google</div>
+                                    </div>
+                                </div>
+                                <p style="color: #666; margin-bottom: 1rem;">Complete roadmap for getting started in AI/ML field with practical projects and resources.</p>
+                                <p style="color: #ffa726; font-weight: 600; margin-bottom: 1rem;">⏰ Tomorrow 6:00 PM IST</p>
+                                <div class="alert-count">
+                                    <span>🔔</span>
+                                    <span style="font-weight: 600;">892 alerts set</span>
+                                </div>
+                                <button class="btn btn-outline" style="width: 100%; margin-top: 1rem;" onclick="setAlert('ai-ml-roadmap')">🔔 Set Alert</button>
+                            </div>
+
+                            <div class="live-card">
+                                <div class="live-status upcoming">📅 UPCOMING</div>
+                                <h4 style="color: #333; margin-bottom: 1rem;">Startup Culture vs Corporate Life</h4>
+                                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                    <div class="post-avatar" style="width: 40px; height: 40px; font-size: 1rem; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">M</div>
+                                    <div>
+                                        <div style="font-weight: 600;">Meera Joshi</div>
+                                        <div style="color: #666; font-size: 0.9rem;">Product Manager at Zomato</div>
+                                    </div>
+                                </div>
+                                <p style="color: #666; margin-bottom: 1rem;">Insights on choosing between startups and established companies for your first job.</p>
+                                <p style="color: #ffa726; font-weight: 600; margin-bottom: 1rem;">⏰ Friday 7:00 PM IST</p>
+                                <div class="alert-count">
+                                    <span>🔔</span>
+                                    <span style="font-weight: 600;">567 alerts set</span>
+                                </div>
+                                <button class="btn btn-outline" style="width: 100%; margin-top: 1rem;" onclick="setAlert('startup-corporate')">🔔 Set Alert</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="main-content" id="network-section">
+            <div class="container">
+                <h2 style="text-align: center; margin-bottom: 3rem; color: #667eea; font-size: 2.5rem;">Your Professional Network</h2>
+
+                <div class="network-feed">
+                    <div class="create-post">
+                        <div class="create-post-input">
+                            <div class="post-avatar">A</div>
+                            <input type="text" placeholder="Share an update, ask a question, or post something interesting..." onclick="expandCreatePost()">
+                            <button class="btn btn-primary">Post</button>
+                        </div>
+                    </div>
+
+                    <div class="feed-post">
+                        <div class="post-header">
+                            <div class="post-avatar" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">K</div>
+                            <div>
+                                <div style="font-weight: 600;">Karan Mehta</div>
+                                <div style="color: #666; font-size: 0.9rem;">Software Engineer at Amazon • 1st</div>
+                                <div style="color: #666; font-size: 0.8rem;">3 hours ago</div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            Just completed my first month at Amazon! 🚀 The learning curve has been steep but absolutely worth it.
+                            Special thanks to the FreshStart community for the interview preparation tips.
+                            For anyone preparing for tech interviews, focus on problem-solving approach rather than memorizing solutions.
+                        </div>
+                        <div style="background: #f8f9ff; padding: 1rem; border-radius: 10px; border-left: 4px solid #667eea; margin-bottom: 1rem;">
+                            <div style="font-weight: 600; color: #667eea;">💡 Pro Tip</div>
+                            <div style="color: #666; font-size: 0.9rem;">Practice coding problems daily and explain your thought process out loud</div>
+                        </div>
+                        <div class="post-actions">
+                            <div class="post-action" onclick="likePost(this)">
+                                <span>👍</span> <span>67 Likes</span>
+                            </div>
+                            <div class="post-action">
+                                <span>💬</span> <span>23 Comments</span>
+                            </div>
+                            <div class="post-action">
+                                <span>📤</span> <span>Share</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feed-post">
+                        <div class="post-header">
+                            <div class="post-avatar" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">N</div>
+                            <div>
+                                <div style="font-weight: 600;">Neha Gupta</div>
+                                <div style="color: #666; font-size: 0.9rem;">Data Scientist at Flipkart • 2nd</div>
+                                <div style="color: #666; font-size: 0.8rem;">1 day ago</div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            Excited to share that I'll be conducting a workshop on "Machine Learning for Beginners" this weekend! 🤖
+                            <br><br>
+                            📅 Saturday, 2:00 PM IST<br>
+                            🎯 Perfect for freshers wanting to start their ML journey<br>
+                            💰 Completely FREE for FreshStart community members
+                        </div>
+                        <div style="background: #f0f8ff; padding: 1rem; border-radius: 10px; margin-bottom: 1rem;">
+                            <div style="font-weight: 600; color: #667eea;">📋 What we'll cover:</div>
+                            <div style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">
+                                • Introduction to ML concepts<br>
+                                • Hands-on Python coding<br>
+                                • Building your first ML model<br>
+                                • Career opportunities in ML
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <button class="btn btn-primary" style="margin-right: 1rem;">Register Now</button>
+                            <span style="color: #43e97b; font-weight: 600;">✅ 234 people registered</span>
+                        </div>
+                        <div class="post-actions">
+                            <div class="post-action" onclick="likePost(this)">
+                                <span>👍</span> <span>89 Likes</span>
+                            </div>
+                            <div class="post-action">
+                                <span>💬</span> <span>34 Comments</span>
+                            </div>
+                            <div class="post-action">
+                                <span>📤</span> <span>Share</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="message-window" id="message-window">
+            <div class="message-header">
+                <h3>Messages</h3>
+                <span class="close-btn" onclick="hideMessages()">×</span>
+            </div>
+            <div class="message-body">
+                <div class="conversations-list">
+                    <div class="conversation active">
+                        <div class="profile-avatar" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">R</div>
+                        <div class="convo-details">
+                            <b>Rahul Sharma</b>
+                            <p>Awesome, thanks for the info!</p>
+                        </div>
+                    </div>
+                    <div class="conversation">
+                        <div class="profile-avatar" style="background: linear-gradient(135deg, #f093fb, #f5576c);">P</div>
+                        <div class="convo-details">
+                            <b>Priya Patel</b>
+                            <p>Yes, I'm available tomorrow at 3 PM.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-view">
+                    <div class="chat-header">
+                        <div class="profile-avatar" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">R</div>
+                        <div>
+                            <b>Rahul Sharma</b>
+                            <p style="color: #43e97b; font-size: 0.8rem; font-weight: 600;">Online</p>
+                        </div>
+                    </div>
+                    <div class="chat-messages">
+                        <div class="message-bubble received">Hey Alex! I saw your profile, looks impressive.</div>
+                        <div class="message-bubble sent">Hey Rahul, thanks a lot! I appreciate it.</div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="Type a message...">
+                        <button class="btn btn-primary">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="notification" id="notification"></div>
+    </div>
+    
+    <div class="auth-modal" id="login-modal">
+        <div class="auth-modal-content">
+            <span class="close-btn" onclick="hideAuthModals()">×</span>
+            <form class="auth-form" id="login-form">
+                <h3>Welcome Back!</h3>
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                <p>Don't have an account? <a onclick="showAuthModal('signup')">Sign Up</a></p>
+            </form>
+        </div>
+    </div>
+
+    <div class="auth-modal" id="signup-modal">
+        <div class="auth-modal-content">
+            <span class="close-btn" onclick="hideAuthModals()">×</span>
+            <form class="auth-form" id="signup-form">
+                <h3>Join FreshStart</h3>
+                 <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" required minlength="6">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+                <p>Already have an account? <a onclick="showAuthModal('login')">Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- AUTHENTICATION LOGIC ---
+        const API_URL = 'http://localhost:5000/api/auth';
+        const loginModal = document.getElementById('login-modal');
+        const signupModal = document.getElementById('signup-modal');
+
+        function showAuthModal(type) {
+            hideAuthModals();
+            if (type === 'login') {
+                loginModal.style.display = 'flex';
+            } else {
+                signupModal.style.display = 'flex';
+            }
+        }
+
+        function hideAuthModals() {
+            loginModal.style.display = 'none';
+            signupModal.style.display = 'none';
+        }
+
+        document.getElementById('signup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            try {
+                const res = await fetch(`${API_URL}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password }),
+                });
+                const data = await res.json();
+                if (data.token) {
+                    localStorage.setItem('token', data.token);
+                    initializeApp();
+                } else {
+                    alert(data.msg || 'Sign up failed');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('An error occurred.');
+            }
+        });
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            try {
+                const res = await fetch(`${API_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password }),
+                });
+                const data = await res.json();
+                if (data.token) {
+                    localStorage.setItem('token', data.token);
+                    initializeApp();
+                } else {
+                    alert(data.msg || 'Login failed');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('An error occurred.');
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('token');
+            document.getElementById('auth-buttons').style.display = 'flex';
+            document.getElementById('user-actions').style.display = 'none';
+            document.getElementById('nav-center-content').style.display = 'none';
+            document.getElementById('main-app-content').style.display = 'none';
+            document.getElementById('hero-section').style.display = 'flex';
+        }
+
+        function initializeApp() {
+            hideAuthModals();
+            document.getElementById('auth-buttons').style.display = 'none';
+            document.getElementById('user-actions').style.display = 'flex';
+            document.getElementById('nav-center-content').style.display = 'flex';
+            document.getElementById('main-app-content').style.display = 'block';
+            document.getElementById('hero-section').style.display = 'none';
+            showSection('dashboard');
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('token');
+            if (token) {
+                initializeApp();
+            }
+            const profileTabButton = document.querySelector('.tab[onclick*="about"]');
+            if(profileTabButton) {
+                showProfileTab.call(profileTabButton, 'about');
+            }
+        });
+
+        // --- ORIGINAL UI LOGIC ---
+        function showSection(sectionName) {
+            document.querySelectorAll('.main-content').forEach(s => s.classList.remove('active'));
+            document.getElementById(`${sectionName}-section`).classList.add('active');
+            document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+            document.getElementById(`nav-${sectionName}`).classList.add('active');
+        }
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            setTimeout(() => notification.classList.remove('show'), 3000);
+        }
+
+        function showMessages() {
+            document.getElementById('message-window').classList.add('show');
+        }
+
+        function hideMessages() {
+            document.getElementById('message-window').classList.remove('show');
+        }
+
+        function openRecruitMessage() { showMessages(); }
+        function sendFellowRequest(name) { showNotification(`Fellow request sent to ${name}! 👥`); }
+        function searchJobs() { showNotification(`Searching for jobs...`); }
+        function applyJob(companyName) { showNotification(`Application submitted to ${companyName}! 🎉`); }
+        
+        function showProfileTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            const profileContent = document.getElementById('profile-content');
+            let content = '';
+            switch(tabName) {
+                case 'about':
+                    content = `
+                        <div class="card">
+                            <h3 style="color: #667eea; margin-bottom: 1rem;">About</h3>
+                            <p style="line-height: 1.8; color: #666;">
+                                Passionate and dedicated Computer Science graduate with a strong foundation in software development. 
+                                Eager to apply theoretical knowledge in real-world scenarios and contribute to innovative projects. 
+                                Quick learner with excellent problem-solving skills and a collaborative mindset.
+                            </p>
+                            <div style="margin-top: 2rem;">
+                                <h4 style="color: #333; margin-bottom: 1rem;">Interests</h4>
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                                    <span class="skill-tag">Web Development</span>
+                                    <span class="skill-tag">Machine Learning</span>
+                                    <span class="skill-tag">Mobile Apps</span>
+                                    <span class="skill-tag">Open Source</span>
+                                    <span class="skill-tag">Blockchain</span>
+                                </div>
+                            </div>
+                        </div>`;
+                    break;
+                case 'experience':
+                    content = `
+                        <div class="card">
+                            <h3 style="color: #667eea; margin-bottom: 1.5rem;">Projects</h3>
+                            <div style="border-left: 4px solid #667eea; padding-left: 1.5rem; margin-bottom: 2rem;">
+                                <h4 style="color: #333; margin-bottom: 0.5rem;">E-Commerce Web Application</h4>
+                                <p style="color: #666;">Built a full-stack e-commerce platform using MERN stack.</p>
+                            </div>
+                        </div>`;
+                    break;
+                case 'education':
+                     content = `
+                        <div class="card">
+                            <h3 style="color: #667eea; margin-bottom: 1.5rem;">Education</h3>
+                            <div style="border-left: 4px solid #667eea; padding-left: 1.5rem; margin-bottom: 2rem;">
+                                <h4 style="color: #333; margin-bottom: 0.5rem;">B.Tech in Computer Science</h4>
+                                <p style="color: #666;">JNTU Hyderabad • 2020-2024</p>
+                            </div>
+                        </div>`;
+                    break;
+                case 'skills':
+                    content = `<div class="card"><h3>Skills</h3><p>JavaScript, React, Node.js...</p></div>`;
+                    break;
+                case 'certifications':
+                    content = `<div class="card"><h3>Certifications</h3><p>React Developer Certificate...</p></div>`;
+                    break;
+            }
+            profileContent.innerHTML = content;
+        }
+
+        function showLearnTab(tabName) {
+            document.querySelectorAll('.learn-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.go-live-section').forEach(s => s.classList.remove('active'));
+            const targetTab = document.querySelector(`.learn-tab[onclick*="'${tabName}'"]`);
+            if (targetTab) targetTab.classList.add('active');
+            const targetSection = document.getElementById(`${tabName}-tab`);
+            if(targetSection) targetSection.classList.add('active');
+        }
+        
+        function createPost() { showNotification('Post shared successfully! 🎉'); }
+        function likePost(element) { showNotification('Post liked! 👍'); }
+        function createLiveSession() { showNotification('Live session creation form would open here! 🔴'); }
+        function searchLive() { showNotification(`Searching for live sessions...`); }
+        function filterLive(category) { showNotification(`Filtering live sessions by ${category}...`); }
+        function joinLive(sessionId) { showNotification(`Joining live session... 🔴`); }
+        function setAlert(sessionId) { showNotification(`Alert set! You'll be notified. 🔔`); }
+        function expandCreatePost() { showNotification('Create post dialog would expand here!'); }
+    </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: freshstart-backend
+  labels:
+    app: freshstart-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: freshstart-backend
+  template:
+    metadata:
+      labels:
+        app: freshstart-backend
+    spec:
+      containers:
+      - name: backend
+        image: <DOCKERHUB_USER>/freshstart-backend:TAG
+        ports:
+        - containerPort: 5000
+        env:
+        - name: MONGO_URL
+          valueFrom:
+            secretKeyRef:
+              name: freshstart-secrets
+              key: mongo_uri
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: freshstart-backend-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: freshstart-backend
+  ports:
+  - port: 5000
+    targetPort: 5000

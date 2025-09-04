@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: freshstart-frontend
+  labels:
+    app: freshstart-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: freshstart-frontend
+  template:
+    metadata:
+      labels:
+        app: freshstart-frontend
+    spec:
+      containers:
+      - name: frontend
+        image: <DOCKERHUB_USER>/freshstart-frontend:TAG
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: freshstart-frontend-svc
+spec:
+  type: LoadBalancer
+  selector:
+    app: freshstart-frontend
+  ports:
+  - port: 80
+    targetPort: 80
